@@ -1,11 +1,14 @@
+import { Platform } from 'react-native';
 import * as SQLite from 'expo-sqlite';
 
-const db = SQLite.openDatabaseSync('officer_records.db');
+const db = Platform.OS === 'web' ? null : SQLite.openDatabaseSync('officer_records.db');
 
 export interface Officer {
   id?: number;
   name: string;
-  badgeNumber: string;
+  email: string;
+  password: string;
+  rank: string;
   department: string;
 }
 
@@ -68,3 +71,6 @@ export const deleteOfficer = async (id: number) => {
     throw error;
   }
 };
+
+// Empty default export to suppress expo-router warning
+export default {};

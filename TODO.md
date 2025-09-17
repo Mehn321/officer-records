@@ -3,11 +3,14 @@
 ## Steps to Complete
 
 - [x] Install expo-sqlite dependency
-- [ ] Create app/database.ts for SQLite utilities and officer table schema
-- [ ] Create app/login.tsx for login screen with email/password fields
-- [ ] Modify app/_layout.tsx to handle authentication (redirect to login if not authenticated)
-- [ ] Create app/(tabs)/add-officer.tsx for adding new officers
-- [ ] Update app/(tabs)/_layout.tsx for tab navigation
+- [x] Create app/database.ts for SQLite utilities and officer table schema
+- [x] Fix app/(tabs)/see-officers.tsx to use getAllOfficers async function
+- [x] Create app/login.tsx for login screen with email/password fields
+- [x] Modify app/_layout.tsx to handle authentication (redirect to login if not authenticated)
+- [x] Create app/(tabs)/add-officer.tsx for adding new officers
+- [x] Update app/(tabs)/_layout.tsx for tab navigation
+- [x] Initialize database on app start in app/_layout.tsx
+- [x] Update packages to fix version mismatches
 - [ ] Test the app on mobile device/simulator
 - [ ] Fix any SQLite or navigation issues
 

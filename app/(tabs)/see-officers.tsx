@@ -1,13 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, StyleSheet, Alert } from 'react-native';
-import { getOfficers } from '../database';
-
-interface Officer {
-  id: number;
-  name: string;
-  badgeNumber: string;
-  department: string;
-}
+import { getAllOfficers, Officer } from '../database';
 
 export default function SeeOfficersScreen() {
   const [officers, setOfficers] = useState<Officer[]>([]);
@@ -16,9 +9,9 @@ export default function SeeOfficersScreen() {
     loadOfficers();
   }, []);
 
-  const loadOfficers = () => {
+  const loadOfficers = async () => {
     try {
-      const officerData = getOfficers();
+      const officerData = await getAllOfficers();
       setOfficers(officerData);
     } catch (error) {
       console.error('Error loading officers:', error);
@@ -29,7 +22,7 @@ export default function SeeOfficersScreen() {
   const renderOfficer = ({ item }: { item: Officer }) => (
     <View style={styles.officerCard}>
       <Text style={styles.name}>{item.name}</Text>
-      <Text style={styles.badge}>Badge: {item.badgeNumber}</Text>
+      <Text style={styles.badge}>Rank: {item.rank}</Text>
       <Text style={styles.department}>{item.department}</Text>
     </View>
   );

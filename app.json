@@ -32,6 +32,10 @@
       ],
       "expo-sqlite"
     ],
+    "babel": {
+      "presets": ["babel-preset-expo"],
+      "plugins": ["react-native-reanimated/plugin"]
+    },
     "experiments": {
       "typedRoutes": true
     }
